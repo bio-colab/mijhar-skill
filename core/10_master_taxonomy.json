@@ -1,0 +1,131 @@
+{
+  "file_name": "10_master_taxonomy.json",
+  "meta": {
+    "project": "Comprehensive AI Text Detection Signals Taxonomy",
+    "version": "3.0-open",
+    "date": "2026-07-19",
+    "language_focus": "English",
+    "sources_covered": [
+      "arxiv",
+      "HuggingFace",
+      "GitHub",
+      "Wikipedia",
+      "Commercial"
+    ],
+    "total_files": 10,
+    "total_patterns_aggregated": 164,
+    "creation_method": "Multi-agent parallel research with self-review loop",
+    "gaps_filled": 8,
+    "note": "Unified merge of engineering catalog (A) + analytical brief (B). All 8 critical gaps addressed. Fast-DetectGPT arXiv = 2310.05130. v2 corrections: pattern count fixed 174->164; 07 DetectGPT ref fixed to 2301.11305; claimed JSON fields (non_native_fp_risk, text_length_sensitivity, estimated_half_life_months) now actually implemented as documented editorial estimates; confidence semantics disclaimed; broken key_academic_papers.json repaired; LICENSE + .gitignore added. See CHANGELOG.md.",
+    "unique_pattern_names": 153,
+    "cross_file_duplicates": {
+      "em dash overuse": 2,
+      "low perplexity": 2,
+      "low burstiness": 3,
+      "detectgpt curvature": 3,
+      "fast-detectgpt conditional curvature": 2,
+      "logrank average": 2,
+      "lrr ratio": 2,
+      "binoculars cross-ppl": 2,
+      "min-k% prob": 2
+    },
+    "count_semantics": "total_patterns_aggregated counts every entry in every file (a pattern may legitimately appear in more than one methodological layer, e.g. DetectGPT curvature exists in statistical, black-box and white-box views); unique_pattern_names deduplicates by name. Cite the UNIQUE number when speaking of distinct signals."
+  },
+  "taxonomy": {
+    "01_linguistic_markers": {
+      "file": "01_linguistic_markers.json",
+      "count": 20,
+      "type": "علامات",
+      "description": "الكلمات والعبارات المفرطة"
+    },
+    "02_statistical_signals": {
+      "file": "02_statistical_signals.json",
+      "count": 14,
+      "type": "statistical",
+      "description": "Perplexity burstiness curvature"
+    },
+    "03_green_box_watermark": {
+      "file": "03_green_box_watermark.json",
+      "count": 19,
+      "type": "green box",
+      "description": "Kirchenbauer green/red SynthID"
+    },
+    "04_black_box_detection": {
+      "file": "04_black_box_detection.json",
+      "count": 21,
+      "type": "black box",
+      "description": "DetectGPT Fast-DetectGPT DNA-GPT Ghostbuster Binoculars"
+    },
+    "05_white_box_detection": {
+      "file": "05_white_box_detection.json",
+      "count": 19,
+      "type": "white box",
+      "description": "Log probs rank entropy watermark key"
+    },
+    "06_commercial_detectors": {
+      "file": "06_commercial_detectors.json",
+      "count": 22,
+      "type": "commercial",
+      "description": "GPTZero Turnitin Originality Copyleaks Winston"
+    },
+    "07_open_source_detectors": {
+      "file": "07_open_source_detectors.json",
+      "count": 8,
+      "type": "open source",
+      "description": "RoBERTa MAGE M4 HC3 GLTR Binoculars"
+    },
+    "08_structural_formatting": {
+      "file": "08_structural_formatting_signals.json",
+      "count": 20,
+      "type": "formatting",
+      "description": "Emoji bullets headings bold em dash"
+    },
+    "09_semantic_coherence": {
+      "file": "09_semantic_coherence_signals.json",
+      "count": 21,
+      "type": "semantic",
+      "description": "Hallucination generic no personal hedging"
+    },
+    "10_gaps_and_limitations": {
+      "file": "gaps/ (8 markdown files)",
+      "count": 8,
+      "type": "conceptual_limitations",
+      "description": "الثغرات الثماني الحرجة التي لم يغطها الوكيلان بشكل كافٍ: base rates, impossibility, Arabic, mixed texts, external evidence, commercial critique, calibration, obsolescence"
+    }
+  },
+  "cross_reference_matrix": {
+    "most_robust": [
+      "Low Perplexity",
+      "Binoculars Ratio",
+      "Fast-DetectGPT Curvature",
+      "Lexical Richness TTR"
+    ],
+    "easiest_to_evade": [
+      "Em dash can remove",
+      "Vocab blacklist can paraphrase",
+      "Flawless grammar add typos"
+    ],
+    "strongest_watermark": [
+      "KGW z-score >4",
+      "SynthID Bayesian",
+      "Unigram Fixed"
+    ],
+    "commercial_stack": [
+      "GPTZero = PPL+Burstiness+vocab+7-comp",
+      "Turnitin = segmentation+RoBERTa+pronoun+fake citation",
+      "Originality = stylometric+transformer"
+    ]
+  },
+  "self_review_mechanism": {
+    "loop": "Search -> Classify -> Count -> Review: هل غطيت كل الجوانب؟ هل أتممت كل المهام؟ هل صنفتها بشكل صحيح؟ -> If coverage <95% refine query",
+    "validation": "REQUIRED minimal schema per pattern: id, name, at least one of {detection|method|formula|pattern|description}, confidence. RECOMMENDED but currently incomplete across the corpus: examples (~12%) and per-pattern sources (~1%). This is a documentation debt, not a claim of completeness.",
+    "anti_stop": "counter patterns <15 triggers continuation, checklist source types >=3 per file",
+    "confidence_semantics": "confidence = subjective editorial prior, NOT a calibrated probability. See each file _v2_meta.disclaimers."
+  },
+  "theoretical_limits": {
+    "source": "gaps/02_impossibility_theorem.md",
+    "key_result": "Sadasivan et al. 2303.11156 (TMLR): as the model distribution approaches the human distribution, the AUROC of ANY detector is bounded by the total-variation distance between them -> reliable statistical detection without watermark/external evidence becomes impossible in the limit.",
+    "counterpoint": "Chakraborty et al. argue detection remains possible given enough samples / longer text; the practical takeaway is management, not a hard impossibility.",
+    "implication": "Do not build systems that assume 100% detection. Prioritise watermarking + external evidence + human review over pure text-internal classification."
+  }
+}
